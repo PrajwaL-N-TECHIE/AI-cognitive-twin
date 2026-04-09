@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
                 model,
                 max_tokens: 2048,
                 system,
-                messages: messages.map((m: any) => ({
+                messages: messages.map((m: { role: string; content: string }) => ({
                     role: m.role === 'twin' ? 'assistant' : 'user',
                     content: m.content
                 }))
@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
 
         return NextResponse.json({ content });
 
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Server side Chat Error:', error);
         return NextResponse.json(
             { error: 'Internal server error during neural inference.' },
