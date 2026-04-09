@@ -1,3 +1,5 @@
+import { CognitiveProfile } from './BrainCore';
+
 export interface CompatibilityResult {
     score: number;
     factors: {
@@ -8,7 +10,7 @@ export interface CompatibilityResult {
     verdict: string;
 }
 
-export function calculateCompatibility(profile1: any, profile2: any): CompatibilityResult {
+export function calculateCompatibility(_profile1: Partial<CognitiveProfile>, _profile2: Partial<CognitiveProfile>): CompatibilityResult {
     // Mock logic based on cognitive styles
     const score = 0.75 + Math.random() * 0.2;
 
@@ -35,9 +37,9 @@ export function calculateCompatibility(profile1: any, profile2: any): Compatibil
     };
 }
 
-export function simulateInteraction(profile1: any, profile2: any, context: string) {
+export function simulateInteraction(profile1: Partial<CognitiveProfile>, profile2: Partial<CognitiveProfile>, context: string) {
     return {
-        prediction: `In this ${context}, Profile A will likely lead with a data-driven proposal, while Profile B will focus on the long-term emotional impact. They will clash on immediate execution speed but reach a superior synthesized conclusion within 48 hours.`,
+        prediction: `In this ${context}, ${profile1.layers?.identity?.name || 'Alpha'} will likely lead with a data-driven proposal, while ${profile2.layers?.identity?.name || 'Beta'} will focus on the long-term emotional impact. They will clash on immediate execution speed but reach a superior synthesized conclusion within 48 hours.`,
         frictionPoints: ["Speed of Decision", "Risk Appetites"],
         synergyPoints: ["Value Alignment", "Creative Complementarity"]
     };

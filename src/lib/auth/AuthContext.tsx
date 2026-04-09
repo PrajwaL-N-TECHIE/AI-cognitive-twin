@@ -3,8 +3,15 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
+export interface UserProfile {
+    id: string;
+    username: string;
+    email: string;
+    avatar_url: string | null;
+}
+
 interface AuthContextType {
-    user: any;
+    user: UserProfile | null;
     isAuthenticated: boolean;
     isLoading: boolean;
     signIn: () => Promise<void>;
@@ -16,7 +23,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 const LOCAL_STORAGE_KEY = 'twin_user_session';
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-    const [user, setUser] = useState<any>(null);
+    const [user, setUser] = useState<UserProfile | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const router = useRouter();
 
@@ -43,7 +50,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const signIn = async () => {
         // For the API-key version, we'll use a simple mock sign-in
         // This can be upgraded to NextAuth or any other provider later.
-        const mockUser = {
+        const mockUser: UserProfile = {
             id: 'user_' + Math.random().toString(36).substr(2, 9),
             username: 'Neural_Explorer',
             email: 'explorer@neural.twin',

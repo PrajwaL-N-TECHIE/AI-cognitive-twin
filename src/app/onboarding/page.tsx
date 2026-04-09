@@ -107,7 +107,7 @@ function QuestionStep({ next }: { next: () => void }) {
     return (
         <div className="space-y-8">
             <div className="bg-slate-50 rounded-2xl p-10 border border-slate-200 space-y-8">
-                <h3 className="text-2xl font-bold font-serif italic text-slate-800 leading-snug text-center">"In the face of systemic paradox, do you favor radical innovation over historical preservation?"</h3>
+                <h3 className="text-2xl font-bold font-serif italic text-slate-800 leading-snug text-center">&quot;In the face of systemic paradox, do you favor radical innovation over historical preservation?&quot;</h3>
                 <div className="grid grid-cols-5 gap-4">
                     {[1, 2, 3, 4, 5].map((val) => (
                         <button key={val} onClick={() => setSelected(val)}

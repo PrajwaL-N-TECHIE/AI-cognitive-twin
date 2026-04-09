@@ -22,13 +22,24 @@ import { BrainCore } from '@/lib/brain/BrainCore';
 import { calculateCompatibility, simulateInteraction } from '@/lib/brain/EliteFeatures';
 import { useAuth } from '@/lib/auth/AuthContext';
 import { useRouter } from 'next/navigation';
+import { CognitiveProfile } from '@/lib/brain/BrainCore';
+
+interface Message {
+    role: 'user' | 'twin';
+    content: string;
+    genericContent?: string;
+    reflectionScore?: number;
+    isRagActive?: boolean;
+    retrievedContext?: string;
+    revealed?: boolean;
+}
 
 ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend);
 
 export default function ChatPage() {
     const { user, isAuthenticated, signOut, isLoading } = useAuth();
     const router = useRouter();
-    const [messages, setMessages] = useState<any[]>([]);
+    const [messages, setMessages] = useState<Message[]>([]);
     const [input, setInput] = useState('');
     const [isTyping, setIsTyping] = useState(false);
     const [activeTab, setActiveTab] = useState<'chat' | 'viz' | 'sim' | 'compatibility' | 'vault'>('chat');
@@ -41,7 +52,7 @@ export default function ChatPage() {
         if (!isLoading && !isAuthenticated) router.push('/');
     }, [isAuthenticated, isLoading, router]);
 
-    const [profile, setProfile] = useState<any>(null);
+    const [profile, setProfile] = useState<CognitiveProfile | null>(null);
 
     useEffect(() => {
         const loadProfile = async () => {
@@ -111,7 +122,7 @@ export default function ChatPage() {
     };
 
     const radarData = brain ? brain.getRadarData() : { labels: [], datasets: [] };
-    const compat = calculateCompatibility({}, {});
+    const compat = calculateCompatibility(profile || {}, profile || {});
 
     if (isLoading || !brain) return (
         <div className="h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50 flex items-center justify-center flex-col gap-6">
@@ -226,7 +237,7 @@ export default function ChatPage() {
                                         </div>
                                     </div>
                                 )}
-                                {messages.map((msg: any, i: number) => (
+                                {messages.map((msg: Message, i: number) => (
                                     <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                                         {msg.role === 'user' ? (
                                             <div className="max-w-2xl p-8 rounded-[2rem] bg-gradient-to-br from-indigo-600 to-indigo-700 text-white font-bold shadow-xl rounded-tr-none text-lg">
@@ -454,7 +465,7 @@ function PatternItem({ label, value }: any) {
     );
 }
 
-function SimulationTab({ brain }: { brain: any }) {
+function SimulationTab({ brain }: { brain: BrainCore | null }) {
     const [profileA, setProfileA] = useState({ name: 'Alpha', style: 'Analytical', riskTolerance: 'Low', domain: 'Engineering' });
     const [profileB, setProfileB] = useState({ name: 'Beta', style: 'Creative', riskTolerance: 'High', domain: 'Design' });
     const [context, setContext] = useState('high-pressure product launch');

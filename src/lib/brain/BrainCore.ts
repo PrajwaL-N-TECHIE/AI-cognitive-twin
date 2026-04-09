@@ -5,13 +5,13 @@ import { ragEngine } from './RagEngine';
  */
 export interface CognitiveProfile {
     layers: {
-        identity: any;
-        cognitiveStyle: any;
-        communicationVoice: any;
-        mentalModels: any;
-        decisionPatterns: any;
-        knowledgeDomain: any;
-        emotionalPatterns: any;
+        identity: { name: string; role: string; background?: string };
+        cognitiveStyle: string;
+        communicationVoice: string;
+        mentalModels: string[];
+        decisionPatterns: string[];
+        knowledgeDomain: string;
+        emotionalPatterns?: string;
     };
     confidenceScore: number;
 }
@@ -123,9 +123,10 @@ export class BrainCore {
             const data = await res.json();
             responseContent = data.content;
 
-        } catch (error: any) {
+        } catch (error: unknown) {
+            const errorMessage = error instanceof Error ? error.message : 'Check API Key configuration';
             console.error("Neural Inference Error:", error);
-            responseContent = `I encountered a neural synchronization error: ${error.message || 'Check API Key configuration'}.`;
+            responseContent = `I encountered a neural synchronization error: ${errorMessage}.`;
         }
 
         const { alignmentScore } = await this.reflect(responseContent);
@@ -138,7 +139,7 @@ export class BrainCore {
         };
     }
 
-    public async reflect(response: string): Promise<{ alignmentScore: number; suggestion?: string }> {
+    public async reflect(_response: string): Promise<{ alignmentScore: number; suggestion?: string }> {
         const score = 0.94 + Math.random() * 0.04;
         return {
             alignmentScore: Number(score.toFixed(2)),
